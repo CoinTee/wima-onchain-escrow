@@ -1,8 +1,8 @@
 # WIMA — On-chain Escrow Marketplace Prototype
 
-A standalone bootstrapped WIMA marketplace application. This repository is separate from the existing GitHub Pages pitch website. It includes a real local SQLite database and a working listing/transaction workflow, with Arc testnet shown as the intended chain.
+A standalone bootstrapped WIMA marketplace application, separate from the existing GitHub Pages pitch website. It includes a real local SQLite database and working listing and transaction workflow. Arc is the intended settlement network.
 
-> **Prototype boundary:** database-backed marketplace actions work locally. Funding, escrow, QR meetup confirmation, and release are simulated and do not move money or call a blockchain. No KYC, wallet, Circle, M-Pesa, or smart-contract integration is active. Do not use real funds or personal identity information.
+> **Prototype boundary:** database-backed marketplace actions work locally. Wallet connection, funding, escrow, QR meetup confirmation, and release are not live; those workflow actions are simulations and do not move money or call a blockchain. Circle Wallets is presented as a proposed wallet option only. The site is not affiliated with or endorsed by Circle. No KYC, wallet, Circle, M-Pesa, or smart-contract integration is active. Do not use real funds or personal identity information.
 
 ## Run locally
 
@@ -22,14 +22,16 @@ Open <http://localhost:3000>. The SQLite database is created at `data/wima.sqlit
 - Create a transaction from a listing.
 - Walk a transaction through simulated funding, two-sided meetup confirmation, buyer inspection, acceptance, or a dispute.
 - Inspect a chronological transaction event log.
-- Choose the acting buyer or seller in the prototype UI.
-- Display Arc testnet configuration as the planned network; no wallet or RPC write is performed.
+- Display Arc testnet as the intended network; no wallet or RPC transaction is used.
+- Present Circle Wallets as a proposed user-authorized wallet experience. The connection control is deliberately disabled because no Circle integration is configured.
 
-## Arc configuration
+## Wallet and Arc integration status
 
-The app defaults to Arc Testnet metadata (chain ID `5042002`). Check the current official Arc developer documentation before connecting a wallet or deploying anything. Set `ARC_RPC_URL` only when you are ready to build and verify a real integration. The current prototype does not use this variable or send transactions. Never put a private key in this app or commit secrets.
+The interface is pitch-ready as a proposed Circle Wallets experience, not a live Circle integration. Before enabling it, confirm directly with Circle the required wallet custody model, onboarding/API requirements, regional availability, and support for the desired Arc network. User-authorized signing should not be described as user-exclusive key custody unless the selected product terms and architecture support that claim. WIMA must never request users' seed phrases or private keys.
 
-## API
+Arc testnet metadata is shown for product direction; do not assume Circle Wallets user-controlled web-wallet support on Arc testnet until confirmed against Circle's current official supported-chain documentation. The current backend has no Circle credentials, wallet account mapping, signing, RPC calls, or transaction receipt verification.
+
+## Database and API
 
 - `GET /api/config` — prototype/network metadata.
 - `GET /api/listings` — active listings.
@@ -41,4 +43,4 @@ The app defaults to Arc Testnet metadata (chain ID `5042002`). Check the current
 
 ## Before any real-money launch
 
-Add authenticated accounts and authorization; independently review a purpose-built escrow contract; validate Arc network and USDC contract details against Circle's official docs; implement wallet signing and transaction verification; define dispute, refund, custody, consumer-protection, privacy, and compliance operations; and obtain security and legal reviews. The local SQLite setup is for a prototype, not a production deployment or multi-instance server.
+Add authenticated accounts and authorization; independently review a purpose-built escrow contract; validate Arc network and USDC contract details against Circle's official documentation; implement an explicitly selected wallet model and secure transaction verification; define dispute, refund, custody, consumer-protection, privacy, and compliance operations; obtain security and legal reviews. The local SQLite setup is for a prototype, not a production deployment or multi-instance server.
